@@ -40,7 +40,7 @@ export function Contact({ dict, locale }: ContactProps) {
           />
 
           <div className="mt-10 border-t border-navy-900/15 pt-8">
-            <h3 className="font-mono text-xs font-medium tracking-[0.14em] text-muted uppercase">
+            <h3 className="font-mono text-sm font-medium tracking-[0.12em] text-muted uppercase sm:text-base">
               {contact.checklistTitle}
             </h3>
             <ul className="mt-4 space-y-3">
@@ -55,7 +55,7 @@ export function Contact({ dict, locale }: ContactProps) {
 
           {hasPublicContact() && (
             <div className="mt-10 border-t border-navy-900/15 pt-8">
-              <h3 className="font-mono text-xs font-medium tracking-[0.14em] text-muted uppercase">
+              <h3 className="font-mono text-sm font-medium tracking-[0.12em] text-muted uppercase sm:text-base">
                 {contact.directContact.title}
               </h3>
               <ContactDetails copy={contact.directContact} className="mt-5" />

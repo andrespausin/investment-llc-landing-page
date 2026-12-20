@@ -29,7 +29,7 @@ export function Approach({ dict }: { dict: Dictionary }) {
                 index === approach.steps.length - 1 ? "border-accent bg-accent" : "border-navy-900 bg-white"
               }`}
             />
-            <p className="font-mono text-xs tracking-[0.12em] text-accent lg:mt-10">
+            <p className="font-mono text-sm tracking-[0.12em] text-accent sm:text-base lg:mt-10">
               <span className="sr-only">{`${index + 1}. `}</span>
               <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
             </p>

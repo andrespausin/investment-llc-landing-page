@@ -15,7 +15,7 @@ export function ContactDetails({ copy, tone = "light", className = "" }: Contact
   if (!email && !phone && !address) return null;
 
   const dark = tone === "dark";
-  const label = `font-mono text-[11px] font-medium tracking-[0.14em] uppercase ${dark ? "text-silver-400" : "text-muted"}`;
+  const label = `font-mono text-sm font-medium tracking-[0.12em] uppercase ${dark ? "text-silver-400" : "text-muted"}`;
   const value = dark ? "text-silver-100" : "text-navy-900";
   const link = `underline-offset-4 transition-colors hover:underline ${dark ? "hover:text-white" : "hover:text-accent"}`;
   const icon = `mt-0.5 size-4 shrink-0 ${dark ? "text-accent-soft" : "text-accent"}`;

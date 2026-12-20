@@ -18,7 +18,7 @@ export function Industries({ dict }: { dict: Dictionary }) {
   return (
     <Section id={sectionIds.industries} labelledBy="industries-title" tone="muted">
       <div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
-        <div className="lg:sticky lg:top-28 lg:self-start">
+        <div className="lg:sticky lg:top-32 lg:self-start">
           <SectionHeading
             id="industries-title"
             index="03"

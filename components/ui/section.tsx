@@ -54,7 +54,7 @@ export function SectionHeading({
   return (
     <div className={`max-w-2xl ${className}`}>
       <p
-        className={`flex items-center gap-3 font-mono text-xs font-medium uppercase tracking-[0.16em] ${
+        className={`flex items-center gap-3 font-mono text-sm font-medium uppercase tracking-[0.14em] sm:text-base ${
           dark ? "text-accent-soft" : "text-accent"
         }`}
       >

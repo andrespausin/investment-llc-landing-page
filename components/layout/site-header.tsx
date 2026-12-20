@@ -1,6 +1,5 @@
 import { Wordmark } from "@/components/brand/wordmark";
 import { ButtonLink } from "@/components/ui/button-link";
-import { Container } from "@/components/ui/container";
 import type { Dictionary } from "@/content/dictionaries/types";
 import type { Locale } from "@/lib/i18n/config";
 
@@ -19,18 +18,18 @@ export function SiteHeader({ dict, locale }: SiteHeaderProps) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-silver-200 bg-white">
-      <Container className="flex h-[72px] items-center justify-between gap-6">
+      <div className="mx-auto flex h-20 w-full max-w-[1360px] items-center justify-between gap-6 px-4 sm:px-6 lg:h-[88px] lg:px-8">
         <a href={sectionHref(locale, sectionIds.top)} className="shrink-0">
           <Wordmark />
         </a>
 
-        <nav aria-label={dict.common.primaryNav} className="hidden lg:block">
+        <nav aria-label={dict.common.primaryNav} className="hidden xl:block">
           <ul className="flex items-center gap-1">
             {items.map((item) => (
               <li key={item.href}>
                 <a
                   href={item.href}
-                  className="inline-flex min-h-11 items-center px-3 text-[15px] text-slate transition-colors hover:text-navy-900"
+                  className="inline-flex min-h-11 items-center px-2.5 text-base text-slate transition-colors hover:text-navy-900"
                 >
                   {item.label}
                 </a>
@@ -39,9 +38,9 @@ export function SiteHeader({ dict, locale }: SiteHeaderProps) {
           </ul>
         </nav>
 
-        <div className="hidden items-center gap-4 lg:flex">
+        <div className="hidden items-center gap-4 xl:flex">
           <LanguageSwitcher currentLocale={locale} label={dict.common.language} />
-          <ButtonLink href={ctaHref} className="min-h-11 px-5 text-sm">
+          <ButtonLink href={ctaHref} className="min-h-12 px-5 text-base whitespace-nowrap">
             {dict.cta.primary}
           </ButtonLink>
         </div>
@@ -58,7 +57,7 @@ export function SiteHeader({ dict, locale }: SiteHeaderProps) {
             language: dict.common.language,
           }}
         />
-      </Container>
+      </div>
     </header>
   );
 }

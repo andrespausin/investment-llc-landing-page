@@ -24,12 +24,12 @@ export function Wordmark({ tone = "light", className = "" }: WordmarkProps) {
         src={dark ? logoMarkLight : logoMark}
         alt=""
         loading="eager"
-        className="h-11 w-auto shrink-0"
-        sizes="60px"
+        className="h-12 w-auto shrink-0 lg:h-14"
+        sizes="72px"
       />
       <span
         aria-hidden="true"
-        className={`flex flex-col text-[15px] leading-tight font-semibold tracking-[0.005em] sm:flex-row sm:gap-[0.3em] ${
+        className={`flex flex-col text-base leading-tight font-semibold tracking-[0.005em] sm:flex-row lg:text-lg sm:gap-[0.3em] ${
           dark ? "text-white" : "text-navy-900"
         }`}
       >

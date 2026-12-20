@@ -33,7 +33,7 @@ export function MobileNav({ items, locale, ctaLabel, ctaHref, labels }: MobileNa
         type="button"
         onClick={open}
         aria-haspopup="dialog"
-        className="-mr-2 inline-flex size-11 items-center justify-center text-navy-900 lg:hidden"
+        className="-mr-2 inline-flex size-11 items-center justify-center text-navy-900 xl:hidden"
       >
         <Menu aria-hidden="true" className="size-6" strokeWidth={1.75} />
         <span className="sr-only">{labels.open}</span>
@@ -42,7 +42,7 @@ export function MobileNav({ items, locale, ctaLabel, ctaHref, labels }: MobileNa
       <dialog
         ref={dialogRef}
         aria-label={labels.nav}
-        className="m-0 h-dvh max-h-none w-full max-w-none bg-white p-0 text-ink backdrop:bg-navy-950/40 lg:hidden"
+        className="m-0 h-dvh max-h-none w-full max-w-none bg-white p-0 text-ink backdrop:bg-navy-950/40 xl:hidden"
         onClick={(event) => {
           // Close when an in-page link is chosen; the browser then scrolls to it.
           if ((event.target as HTMLElement).closest("a[href*='#']")) close();

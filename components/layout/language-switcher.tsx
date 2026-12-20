@@ -42,7 +42,7 @@ export function LanguageSwitcher({ currentLocale, label, tone = "light", classNa
               hrefLang={locale}
               aria-current={active ? "true" : undefined}
               aria-label={localeNames[locale]}
-              className={`inline-flex min-h-11 min-w-11 items-center justify-center px-2 font-mono text-[13px] font-medium tracking-[0.08em] uppercase transition-colors ${
+              className={`inline-flex min-h-11 min-w-11 items-center justify-center px-2 font-mono text-sm font-medium tracking-[0.08em] uppercase transition-colors ${
                 active
                   ? dark
                     ? "text-white underline decoration-accent-soft decoration-2 underline-offset-[6px]"

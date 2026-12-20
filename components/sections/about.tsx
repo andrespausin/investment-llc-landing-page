@@ -22,7 +22,7 @@ export function About({ dict }: { dict: Dictionary }) {
             key={pillar.title}
             className="border-b border-navy-900/15 py-8 md:border-b-0 md:py-10 md:pr-10 md:not-first:border-l md:not-first:pl-10"
           >
-            <span aria-hidden="true" className="font-mono text-xs text-accent">
+            <span aria-hidden="true" className="font-mono text-sm text-accent sm:text-base">
               {String(index + 1).padStart(2, "0")}
             </span>
             <h3 className="mt-4 text-xl font-medium text-navy-900">{pillar.title}</h3>
