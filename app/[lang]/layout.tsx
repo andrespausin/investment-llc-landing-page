@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans, Manrope } from "next/font/google";
 
 import { CookieConsent } from "@/components/cookies/cookie-consent";
 import { OrganizationJsonLd } from "@/components/seo/organization-json-ld";
@@ -17,6 +17,12 @@ const plexSans = IBM_Plex_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   variable: "--font-plex-sans",
+  display: "swap",
+});
+
+const heading = Manrope({
+  subsets: ["latin"],
+  variable: "--font-heading",
   display: "swap",
 });
 
@@ -80,7 +86,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const dict = await getDictionary(locale);
 
   return (
-    <html lang={locale} className={`${plexSans.variable} ${plexMono.variable} antialiased`}>
+    <html lang={locale} className={`${plexSans.variable} ${plexMono.variable} ${heading.variable} antialiased`}>
       <body id={sectionIds.top} className="flex min-h-dvh flex-col">
         <OrganizationJsonLd />
         <a

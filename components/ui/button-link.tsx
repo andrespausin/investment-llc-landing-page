@@ -1,7 +1,7 @@
 import type { ComponentPropsWithoutRef } from "react";
 import { ArrowRight } from "lucide-react";
 
-type Variant = "primary" | "secondary" | "secondary-dark";
+type Variant = "primary" | "primary-dark" | "secondary" | "secondary-dark";
 
 type ButtonLinkProps = ComponentPropsWithoutRef<"a"> & {
   variant?: Variant;
@@ -13,6 +13,7 @@ const base =
 
 const variants: Record<Variant, string> = {
   primary: "bg-accent text-white hover:bg-accent-strong",
+  "primary-dark": "bg-sand-300 text-navy-950 hover:bg-sand-100",
   secondary: "border border-navy-900/25 text-navy-900 hover:border-navy-900 hover:bg-navy-900/[0.03]",
   "secondary-dark": "border border-silver-300/40 text-white hover:border-silver-300 hover:bg-white/5",
 };

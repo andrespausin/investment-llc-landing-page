@@ -1,50 +1,27 @@
-import { Building2, Factory, Fuel, Landmark, Briefcase, type LucideIcon } from "lucide-react";
-
 import { sectionIds } from "@/components/layout/navigation";
 import { Section, SectionHeading } from "@/components/ui/section";
-import type { Dictionary, IndustryId } from "@/content/dictionaries/types";
-
-const icons: Record<IndustryId, LucideIcon> = {
-  "oil-gas": Fuel,
-  construction: Building2,
-  "corporate-finance": Landmark,
-  "industrial-energy": Factory,
-  other: Briefcase,
-};
+import type { Dictionary } from "@/content/dictionaries/types";
 
 export function Industries({ dict }: { dict: Dictionary }) {
   const { industries } = dict;
 
   return (
     <Section id={sectionIds.industries} labelledBy="industries-title" tone="muted">
-      <div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
-        <div className="lg:sticky lg:top-32 lg:self-start">
-          <SectionHeading
-            id="industries-title"
-            index="03"
-            eyebrow={industries.eyebrow}
-            title={industries.title}
-            intro={industries.intro}
-          />
-        </div>
+      <SectionHeading id="industries-title" title={industries.title} intro={industries.intro} />
 
-        <ul className="border-t border-navy-900/15">
-          {industries.items.map((industry) => {
-            const Icon = icons[industry.id];
-            return (
-              <li key={industry.id} className="flex gap-5 border-b border-navy-900/15 py-8 sm:gap-6">
-                <span className="flex size-11 shrink-0 items-center justify-center border border-navy-900/20 bg-white text-navy-800">
-                  <Icon aria-hidden="true" className="size-5" strokeWidth={1.5} />
-                </span>
-                <div>
-                  <h3 className="text-lg font-medium text-navy-900">{industry.title}</h3>
-                  <p className="mt-2 leading-relaxed text-slate">{industry.text}</p>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
+      <ul className="mt-14 border-t-2 border-navy-900 lg:mt-20">
+        {industries.items.map((industry) => (
+          <li
+            key={industry.id}
+            className="reveal group grid gap-3 border-b border-navy-900/20 py-7 transition-colors duration-300 hover:bg-white/50 lg:grid-cols-[5fr_7fr] lg:items-baseline lg:gap-16 lg:py-9"
+          >
+            <h3 className="font-display text-[1.5rem] leading-tight font-semibold tracking-[-0.02em] text-navy-900 transition-transform duration-300 ease-out group-hover:translate-x-1 sm:text-[2rem] motion-reduce:transition-none">
+              {industry.title}
+            </h3>
+            <p className="max-w-xl leading-relaxed text-slate">{industry.text}</p>
+          </li>
+        ))}
+      </ul>
     </Section>
   );
 }

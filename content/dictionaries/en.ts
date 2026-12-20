@@ -32,18 +32,18 @@ const en: Dictionary = {
   },
   cta: {
     primary: "Schedule a Consultation",
-    secondary: "Explore Our Services",
+    secondary: "Explore Our Expertise",
   },
   hero: {
-    eyebrow: "Consulting & Project Management Services",
-    titleLines: ["Strategic clarity.", "Disciplined execution."],
-    lead: "We help organizations turn business objectives into structured plans, and carry those plans through execution with clear control of scope, cost, schedule and risk.",
-    focusLabel: "Sectors we support",
+    eyebrow: "Engineering · Consulting · Project Management",
+    titleLines: ["Strategic Vision.", "Operational Excellence."],
+    lead: "We deliver integrated engineering, project management and business consulting solutions, helping organizations optimize resources, mitigate risks and achieve sustainable growth across global markets.",
+    focusLabel: "Industries we serve",
     focusAreas: [
       "Oil & Gas",
-      "Civil Construction & Infrastructure",
-      "Corporate Finance",
-      "Industrial & Energy",
+      "Civil Engineering & Infrastructure",
+      "Corporate Finance & Investments",
+      "Energy & Industrial Development",
     ],
     graphic: {
       lanes: ["Strategy", "Finance", "Engineering", "Execution"],

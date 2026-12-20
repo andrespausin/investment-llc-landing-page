@@ -33,8 +33,6 @@ export function Contact({ dict, locale }: ContactProps) {
         <div>
           <SectionHeading
             id="contact-title"
-            index="06"
-            eyebrow={contact.eyebrow}
             title={contact.title}
             intro={contact.intro}
           />

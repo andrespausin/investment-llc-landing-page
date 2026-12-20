@@ -8,7 +8,7 @@ const es: Dictionary = {
   meta: {
     title: "Consultoría y Gestión de Proyectos",
     description:
-      "Consultoría y gestión de proyectos para Oil & Gas, construcción civil e infraestructuras, finanzas corporativas e industria. Planificación estructurada, control de proyectos y análisis financiero para decidir mejor.",
+      "Consultoría y gestión de proyectos para Petróleo y Gas, construcción civil e infraestructuras, finanzas corporativas e industria. Planificación estructurada, control de proyectos y análisis financiero para decidir mejor.",
   },
   common: {
     skipToContent: "Saltar al contenido principal",
@@ -29,18 +29,18 @@ const es: Dictionary = {
   },
   cta: {
     primary: "Agendar una consulta",
-    secondary: "Ver nuestros servicios",
+    secondary: "Conozca nuestra experiencia",
   },
   hero: {
-    eyebrow: "Consultoría y Gestión de Proyectos",
-    titleLines: ["Claridad estratégica.", "Ejecución rigurosa."],
-    lead: "Ayudamos a las organizaciones a convertir sus objetivos en planes estructurados y a llevarlos a la práctica con un control claro del alcance, los costes, los plazos y los riesgos.",
-    focusLabel: "Sectores en los que trabajamos",
+    eyebrow: "Ingeniería · Consultoría · Gestión de Proyectos",
+    titleLines: ["Visión estratégica.", "Excelencia operativa."],
+    lead: "Ofrecemos soluciones integradas de ingeniería, gestión de proyectos y consultoría empresarial, y ayudamos a las organizaciones a optimizar recursos, mitigar riesgos y lograr un crecimiento sostenible en mercados globales.",
+    focusLabel: "Sectores a los que servimos",
     focusAreas: [
-      "Oil & Gas",
-      "Construcción civil e infraestructuras",
-      "Finanzas corporativas",
-      "Industria y energía",
+      "Petróleo y Gas",
+      "Ingeniería civil e infraestructuras",
+      "Finanzas corporativas e inversiones",
+      "Energía y desarrollo industrial",
     ],
     graphic: {
       lanes: ["Estrategia", "Finanzas", "Ingeniería", "Ejecución"],
@@ -162,7 +162,7 @@ const es: Dictionary = {
     items: [
       {
         id: "oil-gas",
-        title: "Oil & Gas",
+        title: "Petróleo y Gas",
         text: "Proyectos intensivos en capital, con exigencias elevadas de seguridad, plazos e interfaces con contratistas. Nos centramos en la planificación, el control de costes, la coordinación de contratistas y el reporting estructurado.",
       },
       {

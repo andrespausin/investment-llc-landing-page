@@ -8,6 +8,7 @@
 @theme {
   --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-display: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
 
   --color-navy-950: #08152a;
   --color-navy-900: #0e2240;
@@ -24,9 +25,15 @@
   --color-silver-300: #c3cad5;
   --color-silver-400: #b4bfcd;
 
-  --color-accent: #1d5bd8;
-  --color-accent-strong: #1748ae;
-  --color-accent-soft: #7fa7f5;
+  /* Navy carries actions and focus; sand is the single warm accent (on dark fields). */
+  --color-accent: #16305a;
+  --color-accent-strong: #08152a;
+  --color-accent-soft: #d9b26f;
+
+  --color-sand-50: #f8f4ec;
+  --color-sand-100: #f1eadc;
+  --color-sand-300: #d9b26f;
+  --color-sand-700: #7a5a22;
 
   --color-danger: #b42318;
   --color-danger-soft: #fdecea;
@@ -55,6 +62,23 @@
     text-rendering: optimizeLegibility;
   }
 
+  /* Tailwind v4 resets buttons to the default cursor: restore the pointer on everything clickable. */
+  a[href],
+  button:not(:disabled),
+  summary,
+  select,
+  label[for],
+  [role="button"],
+  [role="tab"],
+  input:is([type="checkbox"], [type="radio"], [type="submit"], [type="button"]):not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
   ::selection {
     background-color: var(--color-accent);
     color: var(--color-white);
@@ -77,6 +101,18 @@
 }
 
 @layer components {
+  /* Tick scale (dimension line) used as a signature element. */
+  .dimension-line {
+    height: 9px;
+    background-image:
+      linear-gradient(to right, currentColor 1px, transparent 1px),
+      linear-gradient(to right, currentColor 1px, transparent 1px);
+    background-size: 80px 9px, 16px 5px;
+    background-repeat: repeat-x;
+    background-position: left bottom;
+    border-bottom: 1px solid currentColor;
+  }
+
   /* Fine planning grid used as a background texture. */
   .bg-blueprint {
     background-image:
@@ -93,67 +129,97 @@
   }
 }
 
-/* Hero graphic: bars grow along the timeline, the progress curve draws in. */
+/*
+ * Motion. Soft and sparse: transform and opacity only, content visible by default,
+ * scroll-driven effects only where supported, nothing when reduced motion is requested.
+ */
+@theme {
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .plan-bar {
-    transform-box: fill-box;
+  /* Hero: headline lines rise once, the dimension line draws left to right. */
+  .hero-line {
+    animation: hero-rise 900ms var(--ease-out-expo) both;
+  }
+
+  .hero-line:nth-child(2) {
+    animation-delay: 110ms;
+  }
+
+  .dimension-draw {
     transform-origin: left center;
-    animation: plan-grow 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation: dim-draw 1400ms var(--ease-out-expo) 250ms both;
   }
 
-  .plan-fade {
-    animation: plan-fade 700ms ease-out both;
-  }
-
-  .plan-draw {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    animation: plan-draw 1600ms cubic-bezier(0.4, 0, 0.2, 1) 500ms forwards;
-  }
-}
-
-@keyframes plan-grow {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-@keyframes plan-fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes plan-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-/* Service drawings ease in as they enter the viewport (progressive enhancement). */
-@media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .service-art {
-      animation: service-art-in linear both;
+    /* Elements settle into place as they enter the viewport. */
+    .reveal {
+      animation: reveal-in linear both;
       animation-timeline: view();
-      animation-range: entry 5% cover 28%;
+      animation-range: entry 5% entry 45%;
+    }
+
+    .reveal:nth-child(2) {
+      animation-range: entry 12% entry 52%;
+    }
+
+    .reveal:nth-child(3) {
+      animation-range: entry 19% entry 59%;
+    }
+
+    .reveal:nth-child(4) {
+      animation-range: entry 26% entry 66%;
+    }
+
+    .reveal:nth-child(5) {
+      animation-range: entry 33% entry 73%;
+    }
+
+    /* Dimension line that fills as the reader moves down. */
+    .thread-fill-x {
+      transform-origin: left center;
+      animation: thread-fill-x linear both;
+      animation-timeline: view();
+      animation-range: cover 15% cover 60%;
     }
   }
 }
 
-@keyframes service-art-in {
+@keyframes hero-rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes dim-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes reveal-in {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(18px);
   }
   to {
     opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes thread-fill-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
     transform: none;
   }
 }

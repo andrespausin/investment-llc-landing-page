@@ -4,72 +4,64 @@ import { sectionIds } from "@/components/layout/navigation";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
 import type { Dictionary } from "@/content/dictionaries/types";
-import heroImage from "@/public/brand/hero-corporate.jpg";
+import heroImage from "@/public/brand/hero-wide.webp";
 
 export function Hero({ dict }: { dict: Dictionary }) {
   const { hero, cta } = dict;
 
   return (
-    <section
-      aria-labelledby="hero-title"
-      className="relative isolate flex flex-col overflow-hidden border-b border-silver-200 bg-silver-50 lg:block"
-    >
-      {/* Corporate backdrop. On small screens it sits below the copy so it stays visible;
-          from lg up it fills the section and fades to white behind the text. */}
-      <div className="relative order-2 h-60 sm:h-80 lg:absolute lg:inset-0 lg:-z-20 lg:h-auto">
+    <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-[#eaf1f8]">
+      {/* The photo is composed with open sky on the left, so the copy sits on it with no overlay. */}
+      <div className="relative order-2 h-64 sm:h-80 lg:absolute lg:inset-0 lg:-z-10 lg:h-auto">
         <Image
           src={heroImage}
           alt=""
           fill
           priority
-          sizes="100vw"
-          placeholder="blur"
-          className="object-cover object-[72%_bottom]"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-silver-50 via-transparent to-transparent lg:bg-gradient-to-r lg:from-white lg:via-white/85 lg:to-white/0"
+          quality={90}
+          sizes="(min-width: 1536px) 1920px, 100vw"
+          className="object-cover object-[88%_bottom] lg:object-[35%_bottom]"
         />
       </div>
 
-      <Container className="relative order-1 pt-12 pb-8 sm:pt-20 lg:pt-32 lg:pb-44">
-        <div className="max-w-2xl">
-          <p className="flex items-center gap-3 font-mono text-sm font-medium tracking-[0.14em] text-accent uppercase sm:text-base">
-            <span aria-hidden="true" className="h-px w-10 bg-accent" />
-            {hero.eyebrow}
-          </p>
-
+      <Container className="relative pt-12 pb-10 sm:pt-16 lg:pt-28 lg:pb-40">
+        <div className="max-w-2xl lg:max-w-[48rem]">
+          <p className="text-sm font-medium tracking-[0.08em] text-slate uppercase">{hero.eyebrow}</p>
           <h1
             id="hero-title"
-            className="mt-6 text-[2.75rem] leading-[1.05] font-medium tracking-[-0.025em] text-navy-900 sm:text-[3.5rem] lg:text-[4rem]"
+            className="mt-5 font-display text-[2.75rem] leading-[1.04] font-semibold tracking-[-0.03em] text-navy-900 sm:text-[3.75rem] lg:text-[4.25rem]"
           >
-            <span className="block">{hero.titleLines[0]}</span>
-            <span className="block text-navy-700">{hero.titleLines[1]}</span>
+            <span className="block overflow-hidden pb-[0.08em]">
+              <span className="hero-line block">{hero.titleLines[0]}</span>
+            </span>
+            <span className="block overflow-hidden pb-[0.08em]">
+              <span className="hero-line block text-navy-700">{hero.titleLines[1]}</span>
+            </span>
           </h1>
 
-          <p className="mt-7 max-w-xl text-lg leading-relaxed text-slate sm:text-xl">{hero.lead}</p>
+          <p className="mt-8 max-w-xl text-lg leading-relaxed text-slate sm:text-xl">{hero.lead}</p>
 
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8">
             <ButtonLink href={`#${sectionIds.contact}`} withArrow>
               {cta.primary}
             </ButtonLink>
-            <ButtonLink href={`#${sectionIds.services}`} variant="secondary">
+            <a
+              href={`#${sectionIds.services}`}
+              className="inline-flex min-h-11 items-center text-[15px] font-medium text-navy-900 underline decoration-navy-900/40 decoration-2 underline-offset-[6px] transition-colors hover:decoration-navy-900"
+            >
               {cta.secondary}
-            </ButtonLink>
+            </a>
           </div>
         </div>
-
       </Container>
 
-      <div className="relative order-3 border-t border-silver-200 bg-white">
-        <Container className="py-8">
-          <p className="shrink-0 font-mono text-sm font-medium tracking-[0.14em] text-muted uppercase sm:text-base">
-            {hero.focusLabel}
-          </p>
-          <ul className="mt-5 grid grid-cols-1 gap-x-8 gap-y-3 min-[480px]:grid-cols-2 lg:flex lg:justify-between lg:gap-8">
+      <div className="relative bg-white lg:bg-white/90 lg:backdrop-blur-[2px]">
+        <Container className="pt-6 pb-8">
+          <div aria-hidden="true" className="dimension-draw dimension-line w-full text-navy-900/30" />
+          <p className="mt-5 text-sm font-medium text-muted">{hero.focusLabel}</p>
+          <ul className="mt-3 grid grid-cols-1 gap-x-8 gap-y-2 min-[480px]:grid-cols-2 lg:flex lg:justify-between">
             {hero.focusAreas.map((area) => (
-              <li key={area} className="flex items-center gap-3 text-lg font-medium text-navy-900 lg:whitespace-nowrap">
-                <span aria-hidden="true" className="size-2 shrink-0 rotate-45 bg-accent" />
+              <li key={area} className="font-display text-xl font-medium text-navy-900 lg:whitespace-nowrap">
                 {area}
               </li>
             ))}

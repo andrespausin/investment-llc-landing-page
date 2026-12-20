@@ -30,8 +30,10 @@ before the site is published and starts collecting real enquiries.
 ## 4. Email delivery (Resend)
 
 - [ ] Create a Resend account and **verify the sending domain** (SPF/DKIM DNS records).
-- [ ] Set `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL` in the hosting
-      provider (see `.env.example`). Optionally `CONTACT_SEND_ACKNOWLEDGEMENT=true`.
+- [ ] In Vercel (Project > Settings > Environment Variables) add, for Production and
+      Preview: `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL` (required) and
+      optionally `CONTACT_SEND_ACKNOWLEDGEMENT=true`. Also `SITE_URL` for canonical/hreflang.
+      The names match `.env.example` and `lib/contact/delivery-config.ts`; all are server-side.
 - [ ] Rebuild/redeploy, then send a real test request in both languages and confirm:
       notification received, *Reply-To* is the visitor, acknowledgement (if enabled).
 - [ ] Consider adding rate limiting or a CAPTCHA (e.g. Cloudflare Turnstile) if spam

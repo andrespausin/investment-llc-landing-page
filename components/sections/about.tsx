@@ -1,5 +1,5 @@
 import { sectionIds } from "@/components/layout/navigation";
-import { Section, SectionHeading } from "@/components/ui/section";
+import { Section } from "@/components/ui/section";
 import type { Dictionary } from "@/content/dictionaries/types";
 
 export function About({ dict }: { dict: Dictionary }) {
@@ -7,29 +7,32 @@ export function About({ dict }: { dict: Dictionary }) {
 
   return (
     <Section id={sectionIds.about} labelledBy="about-title">
-      <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-20">
-        <SectionHeading id="about-title" index="01" eyebrow={about.eyebrow} title={about.title} />
-        <div className="space-y-5 text-[1.0625rem] leading-relaxed text-slate lg:pt-11">
+      <h2
+        id="about-title"
+        className="max-w-5xl font-display text-[2.25rem] leading-[1.06] font-semibold tracking-[-0.03em] text-balance text-navy-900 sm:text-[3.25rem] lg:text-[4.25rem]"
+      >
+        {about.title}
+      </h2>
+
+      <div className="mt-14 grid gap-12 lg:mt-20 lg:grid-cols-[5fr_7fr] lg:gap-24">
+        <div className="max-w-xl space-y-5 text-[1.0625rem] leading-relaxed text-slate">
           {about.paragraphs.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
         </div>
-      </div>
 
-      <ol className="mt-16 grid border-t border-navy-900/15 md:grid-cols-3 lg:mt-20">
-        {about.pillars.map((pillar, index) => (
-          <li
-            key={pillar.title}
-            className="border-b border-navy-900/15 py-8 md:border-b-0 md:py-10 md:pr-10 md:not-first:border-l md:not-first:pl-10"
-          >
-            <span aria-hidden="true" className="font-mono text-sm text-accent sm:text-base">
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            <h3 className="mt-4 text-xl font-medium text-navy-900">{pillar.title}</h3>
-            <p className="mt-3 leading-relaxed text-slate">{pillar.text}</p>
-          </li>
-        ))}
-      </ol>
+        <dl className="border-t-2 border-navy-900">
+          {about.pillars.map((pillar) => (
+            <div
+              key={pillar.title}
+              className="reveal grid gap-2 border-b border-navy-900/15 py-7 sm:grid-cols-[2fr_3fr] sm:gap-8"
+            >
+              <dt className="font-display text-xl font-semibold tracking-[-0.01em] text-navy-900">{pillar.title}</dt>
+              <dd className="leading-relaxed text-slate">{pillar.text}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </Section>
   );
 }

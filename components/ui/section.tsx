@@ -6,7 +6,7 @@ export type SectionTone = "light" | "muted" | "dark";
 
 const tones: Record<SectionTone, string> = {
   light: "bg-white text-ink",
-  muted: "bg-silver-50 text-ink",
+  muted: "bg-sand-100 text-ink",
   dark: "theme-dark bg-navy-950 text-white",
 };
 
@@ -20,7 +20,7 @@ type SectionProps = {
 
 export function Section({ id, tone = "light", labelledBy, className = "", children }: SectionProps) {
   return (
-    <section id={id} aria-labelledby={labelledBy} className={`py-20 sm:py-24 lg:py-28 ${tones[tone]} ${className}`}>
+    <section id={id} aria-labelledby={labelledBy} className={`py-20 sm:py-24 lg:py-32 ${tones[tone]} ${className}`}>
       <Container>{children}</Container>
     </section>
   );
@@ -28,50 +28,28 @@ export function Section({ id, tone = "light", labelledBy, className = "", childr
 
 type SectionHeadingProps = {
   id: string;
-  index: string;
-  eyebrow: string;
   title: string;
   intro?: string;
   tone?: SectionTone;
   className?: string;
 };
 
-/**
- * Editorial section heading: numbered eyebrow, H2 and optional intro.
- * The number is decorative and hidden from assistive technology.
- */
-export function SectionHeading({
-  id,
-  index,
-  eyebrow,
-  title,
-  intro,
-  tone = "light",
-  className = "",
-}: SectionHeadingProps) {
+/** The heading carries its own weight: no kicker, no index. */
+export function SectionHeading({ id, title, intro, tone = "light", className = "" }: SectionHeadingProps) {
   const dark = tone === "dark";
 
   return (
-    <div className={`max-w-2xl ${className}`}>
-      <p
-        className={`flex items-center gap-3 font-mono text-sm font-medium uppercase tracking-[0.14em] sm:text-base ${
-          dark ? "text-accent-soft" : "text-accent"
-        }`}
-      >
-        <span aria-hidden="true">{index}</span>
-        <span aria-hidden="true" className={`h-px w-8 ${dark ? "bg-silver-300/40" : "bg-navy-900/25"}`} />
-        <span>{eyebrow}</span>
-      </p>
+    <div className={`max-w-4xl ${className}`}>
       <h2
         id={id}
-        className={`mt-5 text-[1.875rem] leading-[1.15] font-medium tracking-[-0.015em] text-balance sm:text-[2.375rem] ${
+        className={`font-display text-[2.125rem] leading-[1.08] font-semibold tracking-[-0.025em] text-balance sm:text-[2.75rem] lg:text-[3.5rem] ${
           dark ? "text-white" : "text-navy-900"
         }`}
       >
         {title}
       </h2>
       {intro && (
-        <p className={`mt-5 text-[1.0625rem] leading-relaxed ${dark ? "text-silver-400" : "text-slate"}`}>{intro}</p>
+        <p className={`mt-6 max-w-2xl text-lg leading-relaxed ${dark ? "text-silver-300" : "text-slate"}`}>{intro}</p>
       )}
     </div>
   );
