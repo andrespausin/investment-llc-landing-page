@@ -56,13 +56,13 @@ export function Hero({ dict }: { dict: Dictionary }) {
       </Container>
 
       <div className="border-t border-silver-200 bg-white">
-        <Container className="py-8 lg:flex lg:items-center lg:gap-12">
+        <Container className="py-8">
           <p className="shrink-0 font-mono text-sm font-medium tracking-[0.14em] text-muted uppercase sm:text-base">
             {hero.focusLabel}
           </p>
-          <ul className="mt-4 grid grid-cols-1 gap-x-8 gap-y-3 min-[480px]:grid-cols-2 lg:mt-0 lg:flex lg:flex-1 lg:justify-between lg:gap-6">
+          <ul className="mt-5 grid grid-cols-1 gap-x-8 gap-y-3 min-[480px]:grid-cols-2 lg:flex lg:justify-between lg:gap-8">
             {hero.focusAreas.map((area) => (
-              <li key={area} className="flex items-center gap-3 text-lg font-medium text-navy-900 xl:text-xl">
+              <li key={area} className="flex items-center gap-3 text-lg font-medium text-navy-900 lg:whitespace-nowrap">
                 <span aria-hidden="true" className="size-2 shrink-0 rotate-45 bg-accent" />
                 {area}
               </li>
