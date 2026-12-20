@@ -198,7 +198,7 @@ export function ServiceIllustration({ id, className = "" }: { id: ServiceId; cla
   const Drawing = illustrations[id];
 
   return (
-    <div aria-hidden="true" className={`relative ${className}`}>
+    <div aria-hidden="true" className={`service-art relative ${className}`}>
       <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} focusable="false" className="block h-auto w-full font-mono">
         <Drawing />
       </svg>

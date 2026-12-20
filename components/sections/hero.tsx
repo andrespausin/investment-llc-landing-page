@@ -10,23 +10,29 @@ export function Hero({ dict }: { dict: Dictionary }) {
   const { hero, cta } = dict;
 
   return (
-    <section aria-labelledby="hero-title" className="relative isolate overflow-hidden border-b border-silver-200 bg-silver-50">
-      {/* Corporate backdrop: fades to white on the left so the copy stays legible. */}
-      <Image
-        src={heroImage}
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        placeholder="blur"
-        className="-z-20 object-cover object-[78%_bottom]"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-gradient-to-r from-white via-white/85 to-white/0 max-lg:from-white/90 max-lg:via-white/75 max-lg:to-white/40"
-      />
+    <section
+      aria-labelledby="hero-title"
+      className="relative isolate flex flex-col overflow-hidden border-b border-silver-200 bg-silver-50 lg:block"
+    >
+      {/* Corporate backdrop. On small screens it sits below the copy so it stays visible;
+          from lg up it fills the section and fades to white behind the text. */}
+      <div className="relative order-2 h-60 sm:h-80 lg:absolute lg:inset-0 lg:-z-20 lg:h-auto">
+        <Image
+          src={heroImage}
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          placeholder="blur"
+          className="object-cover object-[72%_bottom]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-silver-50 via-transparent to-transparent lg:bg-gradient-to-r lg:from-white lg:via-white/85 lg:to-white/0"
+        />
+      </div>
 
-      <Container className="pt-16 pb-24 sm:pt-24 sm:pb-32 lg:pt-32 lg:pb-44">
+      <Container className="relative order-1 pt-12 pb-8 sm:pt-20 lg:pt-32 lg:pb-44">
         <div className="max-w-2xl">
           <p className="flex items-center gap-3 font-mono text-sm font-medium tracking-[0.14em] text-accent uppercase sm:text-base">
             <span aria-hidden="true" className="h-px w-10 bg-accent" />
@@ -55,7 +61,7 @@ export function Hero({ dict }: { dict: Dictionary }) {
 
       </Container>
 
-      <div className="border-t border-silver-200 bg-white">
+      <div className="relative order-3 border-t border-silver-200 bg-white">
         <Container className="py-8">
           <p className="shrink-0 font-mono text-sm font-medium tracking-[0.14em] text-muted uppercase sm:text-base">
             {hero.focusLabel}
